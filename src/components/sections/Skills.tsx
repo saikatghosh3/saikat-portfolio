@@ -1,8 +1,7 @@
 import { Code2, Palette, Wrench, TestTube2, Sparkles, Server } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
-import type { MutableRefObject } from 'react';
-import { AnimatedBeam, Circle } from '../ui/animated-beam';
+import { Circle } from '../ui/animated-beam';
 import {
   SiReact,
   SiTypescript,
@@ -69,24 +68,13 @@ const beamLogos = [
   brandLogos.find((b) => b.name === 'MUI')!,
 ];
 
-const beamColors = [
-  ['#61DAFB', '#3B82F6'],
-  ['#3178C6', '#6366F1'],
-  ['#FFFFFF', '#94A3B8'],
-  ['#FF2D20', '#F97316'],
-  ['#339933', '#22C55E'],
-  ['#47A248', '#34D399'],
-  ['#06B6D4', '#38BDF8'],
-  ['#007FFF', '#3B82F6'],
-];
-
 const RING_SLOTS = beamLogos.length;
 const RING_RADIUS = 37;
 const ringPositions = Array.from({ length: RING_SLOTS }, (_, i) => {
   const angle = (-90 + (360 / RING_SLOTS) * i) * (Math.PI / 180);
   return {
-    left: `${50 + RING_RADIUS * Math.cos(angle)}%`,
-    top: `${50 + RING_RADIUS * Math.sin(angle)}%`,
+    x: 50 + RING_RADIUS * Math.cos(angle),
+    y: 50 + RING_RADIUS * Math.sin(angle),
   };
 });
 
@@ -156,13 +144,9 @@ const logoFor = (name: string) =>
   brandLogos.find((b) => b.name.toLowerCase() === name.toLowerCase());
 
 export const Skills = () => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const hubRef = useRef<HTMLDivElement>(null);
-  const logoRefs = Array.from({ length: RING_SLOTS }, () => ({
-    current: null as HTMLDivElement | null,
-  })) as MutableRefObject<HTMLDivElement | null>[];
   const marqueeRef = useRef<HTMLDivElement>(null);
   const [tickerDuration, setTickerDuration] = useState(12);
+  const reducedMotion = useReducedMotion() ?? false;
 
   useEffect(() => {
     const updateTicker = () => {
@@ -183,8 +167,8 @@ export const Skills = () => {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-purple-500/5 via-transparent to-transparent" />
 
       {/* Animated Background Orbs */}
-      <div className="absolute top-1/4 -left-48 w-96 h-96 orb-indigo rounded-full blur-2xl animate-pulse" />
-      <div className="absolute bottom-1/4 -right-48 w-96 h-96 orb-purple rounded-full blur-2xl animate-pulse delay-1000" />
+      <div className="absolute top-1/4 -left-48 w-96 h-96 orb-indigo rounded-full blur-2xl animate-pulse motion-reduce:animate-none" />
+      <div className="absolute bottom-1/4 -right-48 w-96 h-96 orb-purple rounded-full blur-2xl animate-pulse delay-1000 motion-reduce:animate-none" />
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -199,8 +183,9 @@ export const Skills = () => {
             </h2>
             <motion.div
               initial={{ width: 0 }}
-              animate={{ width: '100%' }}
-              transition={{ duration: 0.6, ease: 'easeInOut' }}
+              whileInView={{ width: '100%' }}
+              viewport={{ once: true, amount: 0.8 }}
+              transition={{ duration: reducedMotion ? 0 : 0.7, ease: 'easeOut' }}
               className="h-1 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full"
             />
           </div>
@@ -209,89 +194,160 @@ export const Skills = () => {
           </p>
         </div>
 
-        {/* Animated Beam Showcase */}
+        {/* Animated Skills Network */}
         <div
-          ref={containerRef}
-          className="relative mx-auto w-[300px] sm:w-[420px] lg:w-[480px] aspect-square rounded-full border border-white/10 bg-white/5 backdrop-blur-sm overflow-hidden"
+          className="relative mx-auto aspect-square w-full max-w-[480px] overflow-hidden rounded-full border border-white/10 bg-white/[0.035] backdrop-blur-sm"
+          role="img"
+          aria-label="A network of frontend and backend technologies connected to the skills hub"
         >
-          {/* Center Glow */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-indigo-500/20 rounded-full blur-2xl" />
-
-          {/* Hub */}
-          <div
-            ref={hubRef}
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex h-24 w-24 sm:h-28 sm:w-28 items-center justify-center rounded-full border-2 border-indigo-400/40 bg-slate-900/90 shadow-[0_0_60px_-10px_rgba(129,140,248,0.9)]"
+          <motion.div
+            className="absolute inset-0 z-0"
+            animate={reducedMotion ? undefined : { rotate: 360 }}
+            transition={reducedMotion ? undefined : { duration: 42, repeat: Infinity, ease: 'linear' }}
           >
-            <span className="text-base sm:text-lg font-extrabold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">
+            <div className="absolute inset-[12%] rounded-full border border-white/[0.06]" />
+            <div className="absolute inset-[12%] rounded-full border border-dashed border-indigo-300/15" />
+
+            <svg
+              className="pointer-events-none absolute inset-0 h-full w-full"
+              viewBox="0 0 100 100"
+              aria-hidden="true"
+            >
+              <circle
+                cx="50"
+                cy="50"
+                r={RING_RADIUS}
+                fill="none"
+                stroke="rgba(148, 163, 184, 0.12)"
+                strokeDasharray="0.5 2"
+                strokeWidth="0.25"
+              />
+              {beamLogos.map((brand, i) => {
+                const { x, y } = ringPositions[i];
+                const path = `M ${x} ${y} L 50 50`;
+
+                return (
+                  <g key={brand.name}>
+                    <path
+                      d={path}
+                      fill="none"
+                      stroke={brand.color}
+                      strokeOpacity="0.18"
+                      strokeWidth="0.35"
+                    />
+                    <motion.path
+                      d={path}
+                      fill="none"
+                      stroke={brand.color}
+                      strokeLinecap="round"
+                      strokeWidth="0.8"
+                      initial={reducedMotion ? false : { pathLength: 0, opacity: 0 }}
+                      animate={
+                        reducedMotion
+                          ? { pathLength: 0, opacity: 0 }
+                          : { pathLength: [0, 0.72, 0], opacity: [0, 0.85, 0] }
+                      }
+                      transition={
+                        reducedMotion
+                          ? undefined
+                          : {
+                              duration: 4.8,
+                              delay: i * 0.3,
+                              repeat: Infinity,
+                              ease: 'easeInOut',
+                            }
+                      }
+                    />
+                  </g>
+                );
+              })}
+            </svg>
+
+            {/* Technology nodes */}
+            {beamLogos.map((brand, i) => (
+              <div
+                key={brand.name}
+                className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
+                style={{ left: `${ringPositions[i].x}%`, top: `${ringPositions[i].y}%` }}
+              >
+                <motion.div
+                  initial={reducedMotion ? false : { opacity: 0, scale: 0.7 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true, amount: 0.8 }}
+                  transition={{ duration: reducedMotion ? 0 : 0.45, delay: reducedMotion ? 0 : i * 0.08 }}
+                >
+                  <Circle
+                    className="h-11 w-11 border-white/15 bg-slate-900/95 p-2 transition-transform duration-300 hover:scale-110 hover:border-white/45 sm:h-12 sm:w-12"
+                    style={{ boxShadow: `0 0 22px -8px ${brand.color}88` }}
+                  >
+                    <brand.Icon className="h-full w-full" style={{ color: brand.color }} />
+                  </Circle>
+                </motion.div>
+              </div>
+            ))}
+          </motion.div>
+
+          <motion.div
+            aria-hidden="true"
+            className="absolute left-1/2 top-1/2 z-10 h-32 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full bg-indigo-500/15 blur-xl sm:h-36 sm:w-36"
+            animate={
+              reducedMotion
+                ? undefined
+                : { opacity: [0.45, 0.8, 0.45], scale: [0.94, 1.08, 0.94] }
+            }
+            transition={reducedMotion ? undefined : { duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+          />
+
+          <div className="absolute left-1/2 top-1/2 z-20 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-indigo-300/30 bg-slate-900/95 shadow-[0_0_45px_-12px_rgba(129,140,248,0.65)] sm:h-28 sm:w-28">
+            <span className="bg-gradient-to-r from-indigo-300 to-purple-300 bg-clip-text text-base font-extrabold tracking-wide text-transparent sm:text-lg">
               Skills
             </span>
           </div>
-
-          {/* Orbiting Ring */}
-          <div className="absolute inset-0 animate-orbit">
-            {/* Logos arranged on a ring */}
-{beamLogos.map((brand, i) => (
-            <div
-              key={brand.name}
-              className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
-              style={{ left: ringPositions[i].left, top: ringPositions[i].top }}
-            >
-              <Circle
-                ref={logoRefs[i]}
-                className="h-11 w-11 sm:h-12 sm:w-12 p-2 border-white/20 hover:border-white/50 transition-all duration-300 hover:scale-110 animate-counter-orbit"
-                style={{ boxShadow: `0 0 22px -6px ${brand.color}88` }}
-              >
-                <brand.Icon className="w-full h-full" style={{ color: brand.color }} />
-              </Circle>
-            </div>
-          ))}
-          </div>
-
-          {/* Animated Beams from logos to hub */}
-          {beamLogos.map((brand, i) => (
-            <AnimatedBeam
-              key={brand.name}
-              containerRef={containerRef}
-              fromRef={logoRefs[i]}
-              toRef={hubRef}
-              duration={3}
-              delay={i * 0.4}
-              curvature={0}
-              gradientStartColor={beamColors[i][0]}
-              gradientStopColor={beamColors[i][1]}
-            />
-          ))}
         </div>
 
         {/* Scrolling Logo Marquee */}
-        <div className="relative mt-12 py-5 overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm animate-ticker-glow">
+        <div className="relative mt-12 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] py-5 backdrop-blur-sm">
           <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-slate-900 via-slate-900/80 to-transparent z-10" />
           <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-slate-900 via-slate-900/80 to-transparent z-10" />
           <motion.div
             ref={marqueeRef}
-            className="flex gap-12 items-center"
-            animate={{ x: ['0%', '-50%'] }}
-            transition={{ duration: tickerDuration, repeat: Infinity, ease: 'linear' }}
+            className="flex w-max items-center gap-10 sm:gap-12"
+            animate={reducedMotion ? undefined : { x: ['0%', '-50%'] }}
+            transition={
+              reducedMotion
+                ? undefined
+                : { duration: tickerDuration, repeat: Infinity, ease: 'linear' }
+            }
           >
-            {[...timeline, ...timeline].map((brand, i) => (
+            {(reducedMotion ? [timeline] : [timeline, timeline]).map((track, trackIndex) => (
               <div
-                key={`${brand.name}-${i}`}
-                className="flex flex-col items-center gap-2.5 shrink-0 group/ticker"
+                key={trackIndex}
+                aria-hidden={trackIndex === 1}
+                className="flex shrink-0 gap-10 pr-10 sm:gap-12 sm:pr-12"
               >
-                <div
-                  className="p-3 rounded-xl border border-white/10 bg-white/5 group-hover/ticker:scale-110 group-hover/ticker:border-white/30 transition-all duration-300"
-                  style={{ boxShadow: `0 0 12px -4px ${brand.color}66` }}
-                >
-                  <brand.Icon className="w-8 h-8" style={{ color: brand.color }} />
-                </div>
-                <span className="text-xs text-gray-400 font-medium group-hover/ticker:text-white transition-colors duration-300">{brand.name}</span>
+                {track.map((brand) => (
+                  <div
+                    key={`${trackIndex}-${brand.name}`}
+                    className="group/ticker flex shrink-0 flex-col items-center gap-2.5"
+                  >
+                    <div
+                      className="rounded-xl border border-white/10 bg-white/5 p-3 transition-all duration-300 group-hover/ticker:scale-110 group-hover/ticker:border-white/30"
+                      style={{ boxShadow: `0 0 12px -4px ${brand.color}66` }}
+                    >
+                      <brand.Icon className="h-8 w-8" style={{ color: brand.color }} />
+                    </div>
+                    <span className="text-xs font-medium text-gray-400 transition-colors duration-300 group-hover/ticker:text-white">
+                      {brand.name}
+                    </span>
+                  </div>
+                ))}
               </div>
             ))}
           </motion.div>
         </div>
 
         {/* Skills Grid */}
-        <div className="mt-14 grid md:grid-cols-2 gap-6 lg:gap-8">
+        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:gap-8">
           {skills.map((skillGroup, index) => {
             const Icon = skillGroup.icon;
             const gradient = categoryColors[skillGroup.category] || 'from-cyan-500 to-blue-500';
@@ -299,10 +355,10 @@ export const Skills = () => {
             return (
               <motion.div
                 key={skillGroup.category}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+                whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-80px' }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
+                transition={{ duration: reducedMotion ? 0 : 0.55, delay: reducedMotion ? 0 : index * 0.08, ease: 'easeOut' }}
                 className="group relative backdrop-blur-sm bg-white/5 rounded-2xl border border-white/10 hover:border-white/25 transition-all duration-500 hover:transform hover:-translate-y-2"
               >
                 {/* Card Gradient Border Effect */}
@@ -337,10 +393,10 @@ export const Skills = () => {
                     {skillGroup.items.map((skill, skillIndex) => (
                       <motion.span
                         key={skill}
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
+                        initial={reducedMotion ? false : { opacity: 0, scale: 0.92 }}
+                        whileInView={reducedMotion ? undefined : { opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
-                        transition={{ duration: 0.3, delay: skillIndex * 0.08 }}
+                        transition={{ duration: reducedMotion ? 0 : 0.3, delay: reducedMotion ? 0 : skillIndex * 0.045 }}
                         className="group/tag relative flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-gray-300 text-sm font-medium hover:border-white/30 hover:text-white transition-all duration-300 hover:scale-105 cursor-default"
                       >
                         {(() => {
