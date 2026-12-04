@@ -12,10 +12,69 @@ import image9 from '../assets/Expense-tracker.png';
 import image12 from '../assets/BusinessPortfolio.jpg';
 import image13 from '../assets/ReactLandingPage.jpg';
 import image14 from '../assets/DeshiMango.png'
-import image15 from '../assets/E-commerce.jpg';
 import image16 from '../assets/mobile.png';
+import ghorkothaImage from '../assets/projects/ghorkotha-honey.png';
+import roshPolliImage from '../assets/projects/rosh-polli.jpg';
+import abhraImage from '../assets/projects/abhra-perfume.png';
+import threadCraftImage from '../assets/projects/threadcraft.webp';
+import eliteStoreImage from '../assets/projects/elite-store.png';
+import jatraImage from '../assets/projects/jatra-car.png';
 
 export const projects: Project[] = [
+  {
+    title: "GhorKotha — Ghee & Sundarbans Honey",
+    description: "A Bengali storefront for locally sourced ghee and Sundarbans honey, with product discovery and nationwide cash-on-delivery ordering.",
+    technologies: ["Next.js", "Tailwind CSS", "E-commerce"],
+    imageUrl: ghorkothaImage,
+    liveUrl: "https://khati-modhu-ghee.vercel.app/",
+    githubUrl: "https://github.com",
+    featured: true
+  },
+  {
+    title: "Rosh Polli — Date Palm Harvest",
+    description: "A seasonal commerce storefront for handcrafted date-palm jaggery, fresh sap, and traditional sweets.",
+    technologies: ["Next.js", "Tailwind CSS", "E-commerce"],
+    imageUrl: roshPolliImage,
+    liveUrl: "https://rosh-polli.vercel.app/",
+    githubUrl: "https://github.com",
+    featured: true
+  },
+  {
+    title: "Abhra — Fragrance Store",
+    description: "A premium fragrance storefront showcasing curated oud, floral, and unisex collections in a refined shopping experience.",
+    technologies: ["Next.js", "Tailwind CSS", "E-commerce"],
+    imageUrl: abhraImage,
+    liveUrl: "https://perfume-black-beta.vercel.app/",
+    githubUrl: "https://github.com",
+    featured: true
+  },
+  {
+    title: "ThreadCraft — Apparel Store",
+    description: "A fashion storefront for curated apparel, featuring collection browsing, best sellers, and product-focused shopping.",
+    technologies: ["Next.js", "Tailwind CSS", "E-commerce"],
+    imageUrl: threadCraftImage,
+    liveUrl: "https://tshirt-website-h9tm.vercel.app/",
+    githubUrl: "https://github.com",
+    featured: true
+  },
+  {
+    title: "Elite Store — E-commerce",
+    description: "A Bengali online storefront with product search, category browsing, and an organized catalog of everyday essentials.",
+    technologies: ["Next.js", "Tailwind CSS", "MongoDB"],
+    imageUrl: eliteStoreImage,
+    liveUrl: "https://e-commerce-rosy-seven-24.vercel.app/",
+    githubUrl: "https://github.com",
+    featured: true
+  },
+  {
+    title: "Jatra — Car Booking",
+    description: "A Bengali car-rental experience for city, hourly, intercity, and airport rides, with vehicle selection and booking requests.",
+    technologies: ["Next.js", "Tailwind CSS", "Booking"],
+    imageUrl: jatraImage,
+    liveUrl: "https://car-booking-puce.vercel.app/",
+    githubUrl: "https://github.com",
+    featured: true
+  },
   // {
   //   title: "E-Commerce Platform",
   //   description: "A full-featured e-commerce platform with cart functionality and payment integration",
@@ -74,15 +133,6 @@ export const projects: Project[] = [
   //   liveUrl: "https://university-website-responsive.vercel.app/",
   //   githubUrl: "https://github.com"
   // },
-  {
-    title: "E-commerce website",
-    description: "A responsive E-commerce  fullstack website with a clean code and  design",
-    technologies: ["Next.js", "Tailwind CSS", "MongoDB"],
-    imageUrl: image15,
-    liveUrl: "https://e-commerce-rosy-seven-24.vercel.app/",
-    githubUrl: "https://github.com",
-    featured: true
-  },
   {
     title: "Mobile and Gadget E-commerce website",
     description: "A responsive E-commerce  fullstack website with a clean code and  design",
