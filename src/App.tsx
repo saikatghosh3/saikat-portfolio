@@ -14,6 +14,7 @@ import { ExperiencePage } from './pages/ExperiencePage';
 import { ContactPage } from './pages/ContactPage';
 import { EducationPage} from './pages/EducationPage';
 import { CertificationsPage } from './pages/CertificationsPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 
 
 export function App() {
@@ -38,6 +39,7 @@ export function App() {
           <Route path="/education" element={<EducationPage />} />
           <Route path="/certifications" element={<CertificationsPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
         <Footer />
         <ScrollToTop />
