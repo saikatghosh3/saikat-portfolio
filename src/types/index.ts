@@ -1,6 +1,7 @@
 export type Theme = 'light' | 'dark';
 
 export interface Project {
+  slug: string;
   title: string;
   description: string;
   technologies: string[];
@@ -8,6 +9,26 @@ export interface Project {
   liveUrl?: string;
   githubUrl?: string;
   featured?: boolean;
+}
+
+export interface ProjectCaseStudy {
+  problem: string;
+  audience: string;
+  features: string[];
+  decisions: {
+    choice: string;
+    rationale: string;
+  }[];
+  alternatives: {
+    option: string;
+    tradeoff: string;
+  }[];
+  quality: {
+    testing: string;
+    validation: string;
+    security: string;
+    bugFixes: string;
+  };
 }
 
 export interface Experience {

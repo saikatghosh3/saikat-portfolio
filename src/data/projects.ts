@@ -22,57 +22,57 @@ import jatraImage from '../assets/projects/jatra-car.png';
 
 export const projects: Project[] = [
   {
+    slug: "ghorkotha",
     title: "GhorKotha — Ghee & Sundarbans Honey",
     description: "A Bengali storefront for locally sourced ghee and Sundarbans honey, with product discovery and nationwide cash-on-delivery ordering.",
     technologies: ["Next.js", "Tailwind CSS", "E-commerce"],
     imageUrl: ghorkothaImage,
     liveUrl: "https://khati-modhu-ghee.vercel.app/",
-    githubUrl: "https://github.com",
     featured: true
   },
   {
+    slug: "rosh-polli",
     title: "Rosh Polli — Date Palm Harvest",
     description: "A seasonal commerce storefront for handcrafted date-palm jaggery, fresh sap, and traditional sweets.",
     technologies: ["Next.js", "Tailwind CSS", "E-commerce"],
     imageUrl: roshPolliImage,
     liveUrl: "https://rosh-polli.vercel.app/",
-    githubUrl: "https://github.com",
     featured: true
   },
   {
+    slug: "abhra",
     title: "Abhra — Fragrance Store",
     description: "A premium fragrance storefront showcasing curated oud, floral, and unisex collections in a refined shopping experience.",
     technologies: ["Next.js", "Tailwind CSS", "E-commerce"],
     imageUrl: abhraImage,
     liveUrl: "https://perfume-black-beta.vercel.app/",
-    githubUrl: "https://github.com",
     featured: true
   },
   {
+    slug: "threadcraft",
     title: "ThreadCraft — Apparel Store",
-    description: "A fashion storefront for curated apparel, featuring collection browsing, best sellers, and product-focused shopping.",
+    description: "A fashion storefront for curated apparel with collection browsing, new arrivals, best sellers, and product pages built around clear imagery and pricing.",
     technologies: ["Next.js", "Tailwind CSS", "E-commerce"],
     imageUrl: threadCraftImage,
     liveUrl: "https://tshirt-website-h9tm.vercel.app/",
-    githubUrl: "https://github.com",
     featured: true
   },
   {
+    slug: "elite-store",
     title: "Elite Store — E-commerce",
     description: "A Bengali online storefront with product search, category browsing, and an organized catalog of everyday essentials.",
     technologies: ["Next.js", "Tailwind CSS", "MongoDB"],
     imageUrl: eliteStoreImage,
     liveUrl: "https://e-commerce-rosy-seven-24.vercel.app/",
-    githubUrl: "https://github.com",
     featured: true
   },
   {
+    slug: "jatra",
     title: "Jatra — Car Booking",
     description: "A Bengali car-rental experience for city, hourly, intercity, and airport rides, with vehicle selection and booking requests.",
     technologies: ["Next.js", "Tailwind CSS", "Booking"],
     imageUrl: jatraImage,
     liveUrl: "https://car-booking-puce.vercel.app/",
-    githubUrl: "https://github.com",
     featured: true
   },
   // {
@@ -84,29 +84,29 @@ export const projects: Project[] = [
   //   githubUrl: "https://github.com"
   // },
   {
+    slug: "healthcare",
     title: "HealthCare",
-    description: "A full-featured Healthcare platform with patient portal and payment integration",
+    description: "A healthcare service site featuring medical services, doctors, health-check packages, and emergency-care information.",
     technologies: ["React", "TypeScript", "Tailwind CSS", "Redux"],
     imageUrl: image5, 
     liveUrl: "https://react-healthcare.vercel.app/",
-    githubUrl: "https://github.com",
     featured: true
   },
   {
+    slug: "business-portfolio",
     title: "Business portfolio",
     description: "A business portfolio website with a modern design and smooth animations",
     technologies: ["React", "TypeScript", "Animations", "Tailwind CSS"],
     imageUrl: image2,
     liveUrl: "https://business-portfolio-website-responsive.vercel.app/",
-    githubUrl: "https://github.com"
   },
   {
+    slug: "movie-app",
     title: "Movie app",
-    description: "A responsive Movie app  with a clean design and reusable components",
+    description: "A movie discovery app for browsing popular titles by genre, language, and year.",
     technologies: ["React",  "Tailwind css", "TypeScript", "vite"],
     imageUrl: image6,
     liveUrl: "https://react-movie-app-seven-pi.vercel.app/",
-    githubUrl: "https://github.com"
   },
   // {
   //   title: "Landing Page Template",
@@ -117,12 +117,12 @@ export const projects: Project[] = [
   //   githubUrl: "https://github.com"
   // },
   {
+    slug: "desi-mango",
     title: "Desi Mango",
     description: "A responsive full-stack website with clean design and reusable components ",
     technologies: ["Next.js", "Tailwind css","MongoDb"],
     imageUrl: image14,
     liveUrl: "https://desi-mango-fullstack.vercel.app",
-    githubUrl: "https://github.com",
     featured: true
   },
   // {
@@ -134,21 +134,21 @@ export const projects: Project[] = [
   //   githubUrl: "https://github.com"
   // },
   {
+    slug: "mobile-gadget-store",
     title: "Mobile and Gadget E-commerce website",
     description: "A responsive E-commerce  fullstack website with a clean code and  design",
     technologies: ["Next.js", "Tailwind CSS", "MongoDB"],
     imageUrl: image16,
     liveUrl: "https://mobile-and-gadget.vercel.app/",
-    githubUrl: "https://github.com",
     featured: true
   },
   {
+    slug: "expense-tracker",
     title: "Expense-tracker",
     description: "A responsive Expense-tracker app ",
     technologies: ["React", "Tailwind css"],
     imageUrl: image9,
     liveUrl: "https://expense-tracker-git-main-saikat-ghoshs-projects.vercel.app/",
-    githubUrl: "https://github.com"
   },
   // {
   //   title: "Arcabit",
@@ -167,20 +167,20 @@ export const projects: Project[] = [
   //   githubUrl: "https://github.com"
   // },
   {
+    slug: "personal-business-portfolio",
     title: "Personal Business portfolio ",
     description: "A personal business portfolio website with a modern design and smooth animations",
     technologies: ["Tailwind CSS", "JavaScript", "Html", "Css"],
     imageUrl: image12,
     liveUrl: "https://dtrixithubnew.netlify.app/",
-    githubUrl: "https://github.com"
   },
   {
+    slug: "react-landing-page",
     title: "Simple React Landing Page",
     description: "A simple React landing page with responsive design and smooth scrolling",
     technologies: ["React", "Tailwind CSS", "JavaScript"],
     imageUrl: image13,
     liveUrl: "https://dtrixithubnew.netlify.app/",
-    githubUrl: "https://github.com"
   }
   // {
   //   title: "Travel and turism website", 

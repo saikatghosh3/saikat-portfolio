@@ -86,10 +86,11 @@
 
 
 import { projects } from '../../data/projects';
-import { Github, Link, ExternalLink, Star, GitFork, Calendar } from 'lucide-react';
+import { Github, Link, ExternalLink, Star, GitFork, Calendar, ArrowRight } from 'lucide-react';
 import { useState } from 'react';
 import {motion} from 'framer-motion';
 import { Carousel } from '../ui/Carousel';
+import { Link as RouterLink } from 'react-router-dom';
 
 export const Portfolio = () => {
   const [hoveredProject, setHoveredProject] = useState<number | null>(null);
@@ -250,6 +251,13 @@ export const Portfolio = () => {
                       </a>
                     )}
                   </div>
+                  <RouterLink
+                    to={`/portfolio/${project.slug}`}
+                    className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-indigo-300 transition hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300"
+                  >
+                    Read case study
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </RouterLink>
 
                   {/* Project Meta */}
                   {project.date && (

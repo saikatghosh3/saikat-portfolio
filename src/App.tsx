@@ -15,6 +15,7 @@ import { ContactPage } from './pages/ContactPage';
 import { EducationPage} from './pages/EducationPage';
 import { CertificationsPage } from './pages/CertificationsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { ProjectDetailsPage } from './pages/ProjectDetailsPage';
 
 
 export function App() {
@@ -35,6 +36,7 @@ export function App() {
           <Route path="/" element={<Home />} />
           <Route path="/skills" element={<SkillsPage />} />
           <Route path="/portfolio" element={<PortfolioPage />} />
+          <Route path="/portfolio/:slug" element={<ProjectDetailsPage />} />
           <Route path="/experience" element={<ExperiencePage />} />
           <Route path="/education" element={<EducationPage />} />
           <Route path="/certifications" element={<CertificationsPage />} />

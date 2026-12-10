@@ -1,7 +1,8 @@
 import { designProjects } from '../../data/designProjects';
-import { Palette, Rocket, ExternalLink } from 'lucide-react';
+import { Palette, Rocket, ExternalLink, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Carousel } from '../ui/Carousel';
+import { Link } from 'react-router-dom';
 
 export const FrontendDesign = () => {
   return (
@@ -90,6 +91,13 @@ export const FrontendDesign = () => {
                       <ExternalLink className="w-3 h-3 opacity-70 sm:w-3.5 sm:h-3.5" />
                     </a>
                   )}
+                  <Link
+                    to={`/portfolio/${project.slug}`}
+                    className="mt-3 inline-flex w-full items-center justify-center gap-2 text-sm font-medium text-indigo-300 transition hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300"
+                  >
+                    Read case study
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
                 </div>
               </div>
             </div>
