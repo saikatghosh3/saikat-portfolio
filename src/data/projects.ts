@@ -122,7 +122,7 @@ export const projects: Project[] = [
     description: "A responsive full-stack website with clean design and reusable components ",
     technologies: ["Next.js", "Tailwind css","MongoDb"],
     imageUrl: image14,
-    liveUrl: "https://desi-mango-fullstack.vercel.app",
+    liveUrl: "https://desi-mango.vercel.app/",
     featured: true
   },
   // {
