@@ -18,6 +18,8 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
       { option: 'Social-media-only catalog', tradeoff: 'Easy to start, but sizes, prices, and origin details are harder to browse in a structured way.' },
       { option: 'Card checkout', tradeoff: 'Can speed up payments, but adds payment-gateway work that is not needed for the COD flow shown.' },
     ],
+    challenge: 'The key challenge is building confidence in products buyers cannot inspect online. Clear origin details, product sizes, and delivery terms help answer practical questions before an order.',
+    nextSteps: 'A useful next step would be harvest and source updates for each product, plus clearer order confirmation and delivery-status updates.',
     quality: {
       testing: 'Try the main flows by hand: pick sizes, check price updates, and place a test-style COD order on phone and desktop.',
       validation: 'Forms and required fields are not fully visible from the live page, so order errors and edge cases should be tested directly on the site.',
@@ -42,6 +44,8 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
       { option: 'Single seasonal landing page', tradeoff: 'Faster to maintain, but harder to explore multiple collections and product details.' },
       { option: 'Marketplace listing', tradeoff: 'Wider reach, but less control over branding and how seasonal products are presented.' },
     ],
+    challenge: 'Seasonal availability makes it difficult to keep product choices, quantities, and delivery expectations clear at the same time.',
+    nextSteps: 'A harvest calendar with live availability by product would help customers understand what is in season and when an order can arrive.',
     quality: {
       testing: 'Check by hand: browse collections, open products, confirm sizes/variants, and review how seasonal items appear on mobile and desktop.',
       validation: 'Delivery and product details are shown, but order form rules and server-side checks are not visible from the live site.',
@@ -66,6 +70,8 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
       { option: 'Filter-heavy catalog', tradeoff: 'Works well for huge inventories, but can feel less personal for a curated premium brand.' },
       { option: 'Single collection page', tradeoff: 'Simpler navigation, but harder to share or browse categories on their own.' },
     ],
+    challenge: 'The main challenge is helping people choose a fragrance without being able to smell it. Scent families and descriptive notes need to do more work than a standard product photo.',
+    nextSteps: 'A guided scent finder, sample discovery set, or comparison by fragrance notes could make choosing online more personal.',
     quality: {
       testing: 'Check by hand: collection links, prices, and image loading on mobile.',
       validation: 'Catalog and product details are visible, but checkout steps and error messages are not clear from the live site.',
@@ -90,6 +96,8 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
       { option: 'Social-commerce storefront', tradeoff: 'Quicker to launch and easy to share, but collection structure and reusable product detail pages are harder to maintain.' },
       { option: 'Large filter panel as primary navigation', tradeoff: 'Helpful for very large catalogs, but adds interaction cost for a focused, featured-collection shopping experience.' },
     ],
+    challenge: 'Apparel is highly visual, but shoppers still need help judging fit, fabric, and availability. Keeping product discovery attractive without hiding those decision details is the central challenge.',
+    nextSteps: 'A size and fit guide, variant-level availability, and collection filters would help shoppers move from browsing to a confident choice.',
     quality: {
       testing: 'Check by hand: move through collections, open product links, and try the layout on phones and larger screens.',
       validation: 'Delivery, cash on delivery, returns, and fabric notes appear on the site, but cart, size or variant choices, and the full order flow are hard to judge from the live demo alone.',
@@ -114,6 +122,8 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
       { option: 'Relational database', tradeoff: 'Strong structure and relationships, but product-specific fields across many categories can take more schema work.' },
       { option: 'Static product list', tradeoff: 'Simpler for a small demo, but harder to manage for a changing multi-category catalog.' },
     ],
+    challenge: 'A broad essentials catalog can overwhelm shoppers if search, categories, and product details do not stay consistent across different kinds of goods.',
+    nextSteps: 'Adding price and availability filters, clearer empty-search guidance, and saved cart state would make repeat shopping easier.',
     quality: {
       testing: 'Check by hand: search with filters, empty results, and cart item counts.',
       validation: 'Browsing and search work as shown, but quantity, stock limits, and order checks are not visible from the public site.',
@@ -138,6 +148,8 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
       { option: 'Instant booking with online payment', tradeoff: 'More automated, but needs live availability, pricing rules, and payment setup.' },
       { option: 'Phone-only booking', tradeoff: 'Simple to run, but vehicle and price comparisons are less clear up front.' },
     ],
+    challenge: 'A ride request depends on several details at once: trip type, route, timing, vehicle capacity, and contact information. Missing or unclear inputs can make a booking hard to confirm.',
+    nextSteps: 'A fare estimate before submission, clearer vehicle availability, and a request-status update would make the booking journey easier to trust.',
     quality: {
       testing: 'Check by hand: try required fields, date and time choices, and what happens when no vehicle is picked.',
       validation: 'The request form is visible, but phone, date, and location rules plus server error messages are not clear from the live demo.',
@@ -162,6 +174,8 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
       { option: 'Static informational site', tradeoff: 'Simpler to build, but would not support portal-style interactions mentioned in the brief.' },
       { option: 'Server-rendered React framework', tradeoff: 'Can help with routing and content delivery, but this build is set up as a React/Vite-style app in the stack listed.' },
     ],
+    challenge: 'Healthcare information must be easy to scan while avoiding confusion between general information and personal medical advice. Emergency guidance also needs to remain easy to find.',
+    nextSteps: 'A clear appointment-request flow, accessible service search, and carefully reviewed multilingual information could improve the patient-facing experience.',
     quality: {
       testing: 'Check by hand: service navigation, any appointment or form steps shown, and basic keyboard use.',
       validation: 'I cannot review the code here, so form rules and how sensitive health details are handled are not clear from the public demo.',
@@ -186,6 +200,8 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
       { option: 'Static HTML site', tradeoff: 'Lightweight and simple, but reusable interactive blocks are harder to manage.' },
       { option: 'Multi-page corporate site', tradeoff: 'Better for deep documentation, but more pages and upkeep for a compact pitch site.' },
     ],
+    challenge: 'The challenge for a service portfolio is making distinct offers understandable without burying visitors in technical detail or vague marketing claims.',
+    nextSteps: 'Service-specific landing pages with real coverage details, transparent plans, and a focused enquiry form could help visitors find the right option.',
     quality: {
       testing: 'Check by hand: anchor links, contact links or buttons, and how the menu and sections look on different screens.',
       validation: 'The site is mostly informational. If there is a contact or lead form, its behavior and error messages are not clear from the public page.',
@@ -210,6 +226,8 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
       { option: 'Server-rendered catalog', tradeoff: 'Can improve first load and link previews, but needs more backend or framework setup than this client app.' },
       { option: 'Static local dataset', tradeoff: 'No API keys and predictable data, but titles and ratings go stale without manual updates.' },
     ],
+    challenge: 'Movie discovery works best when multiple filters narrow results without making the catalog feel empty or unpredictable.',
+    nextSteps: 'A watchlist, resilient loading and error states, and remembering the viewer’s filters would make returning to the app more useful.',
     quality: {
       testing: 'Check by hand: empty search results, mixed filters, and what happens if images or API calls fail.',
       validation: 'Filters appear in the UI, but input limits, loading states, and API error handling are not clear from the deployed page alone.',
@@ -234,6 +252,8 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
       { option: 'Generic marketplace listing', tradeoff: 'More built-in audience, but less room to explain sourcing and handling practices.' },
       { option: 'Fixed non-seasonal catalog', tradeoff: 'Easier to run, but not a good fit when availability changes through the harvest.' },
     ],
+    challenge: 'Mango varieties have short harvest windows and different prices and order quantities. Visitors need those details before they commit to a seasonal order.',
+    nextSteps: 'A variety-by-variety harvest calendar, delivery-zone checker, and clear sold-out or pre-order states would make seasonal availability easier to manage.',
     quality: {
       testing: 'Check by hand: minimum order rules shown in the UI, variety pricing, and how out-of-season items appear.',
       validation: 'Minimum order and order prompts are shown, but form rules, contact checks, and server errors are not clear from the live demo.',
@@ -258,6 +278,8 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
       { option: 'Relational database', tradeoff: 'Good for strict inventory/orders, but varied specs across categories need careful schema design.' },
       { option: 'Single flat product feed', tradeoff: 'Fast to build, but weak when the store spans several device types.' },
     ],
+    challenge: 'Comparing devices is difficult when each category has different specifications. Buyers need comparable details without forcing phones, computers, and accessories into one misleading template.',
+    nextSteps: 'Category-specific spec filters, a side-by-side comparison view, and clear stock and warranty details would support more informed purchases.',
     quality: {
       testing: 'Check by hand: category navigation, price and discount display, and out-of-stock behavior if shown.',
       validation: 'Product browsing is visible, but cart quantities, stock limits, and checkout rules are not clear from the public demo.',
@@ -282,6 +304,8 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
       { option: 'Spreadsheet', tradeoff: 'Familiar and flexible, but less interactive and easy to turn into a guided dashboard.' },
       { option: 'Full finance platform with sync', tradeoff: 'Can sync across devices, but needs accounts and stronger security than this demo shows.' },
     ],
+    challenge: 'Expense summaries are only useful when entries, dates, and categories produce totals people can understand and verify at a glance.',
+    nextSteps: 'A monthly budget view, recurring expenses, and exportable reports could add value while keeping the lightweight workflow intact.',
     quality: {
       testing: 'Check by hand: add and edit amounts, try different dates, watch totals, and look at empty chart states.',
       validation: 'From the public view I could not fully test the app, so amount, category, and date rules plus save errors need trying in the live app.',
@@ -306,6 +330,8 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
       { option: 'Multi-page CMS site', tradeoff: 'Easier to grow content over time, but needs more setup and ongoing content work.' },
       { option: 'Website builder', tradeoff: 'Fast to edit for non-developers, but less control over custom behavior and code.' },
     ],
+    challenge: 'The live link is shared with another portfolio entry, so the intended scope of this particular project cannot be distinguished reliably from the public demo.',
+    nextSteps: 'Giving this project its own live URL and a clearly defined service or business brief would make its purpose and results easier to evaluate.',
     quality: {
       testing: 'Check by hand: anchor links, contact links, and how sections stack on mobile.',
       validation: 'The site is mostly informational. If a contact form exists, its validation and error messages are not clear from the public page.',
@@ -330,6 +356,8 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
       { option: 'Static HTML and CSS', tradeoff: 'Lighter for a purely static page, but less convenient if React components are reused elsewhere.' },
       { option: 'Multi-page site', tradeoff: 'Better for many services, but can distract from one clear goal.' },
     ],
+    challenge: 'A landing page needs one clear audience and action. The current live link is shared with the business portfolio, which makes this entry’s separate landing-page goal hard to verify.',
+    nextSteps: 'A standalone deployment with a distinct offer, audience, and measurable call to action would make this project a clearer case study.',
     quality: {
       testing: 'Check by hand: CTA links, anchor scrolling, and layout on narrow screens.',
       validation: 'The shared live URL means this page’s interactions cannot be reviewed separately from the other entry, so form or error behavior is unclear.',
@@ -354,6 +382,8 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
       { option: 'Cloud sync with accounts', tradeoff: 'History follows you across devices, but needs sign-up, storage, and extra privacy work.' },
       { option: 'Only long tests', tradeoff: 'Good for endurance, but less friendly for quick daily practice.' },
     ],
+    challenge: 'Typing feedback must feel immediate and fair: timer behavior, accuracy, and speed calculations need to stay in sync as someone types.',
+    nextSteps: 'Personalized practice based on error patterns, accessible keyboard guidance, and optional cross-device progress could extend the practice experience.',
     quality: {
       testing: 'Check by hand: timer start and end, WPM and accuracy results, and whether saved progress loads again from local storage.',
       validation: 'Typing works in the UI, but paste behavior, timing edges, and local storage problems need testing in the real app or code.',
@@ -378,6 +408,8 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
       { option: 'Spreadsheet', tradeoff: 'Familiar, but summaries are manual and repeat entries are easy to mess up.' },
       { option: 'Full accounting software', tradeoff: 'More features, but often heavier than a small credit ledger needs.' },
     ],
+    challenge: 'A ledger must keep due and paid amounts understandable as transactions change; mistakes can affect real customer balances and follow-up.',
+    nextSteps: 'An auditable transaction history, data export and backup, and clear confirmation before edits would strengthen day-to-day reliability.',
     quality: {
       testing: 'Check by hand: due and paid totals, amount and date inputs, and how edits or duplicate entries behave.',
       validation: 'Fields shown include name, phone, amount, type, date, and note. Required rules, limits, and save errors are best checked in the app or code.',
@@ -402,6 +434,8 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
       { option: 'Static HTML page', tradeoff: 'Lighter and simpler, but animated React sections are easier to manage in components.' },
       { option: 'Multi-page site', tradeoff: 'Better for lots of programs or resources, but needs more content and navigation planning.' },
     ],
+    challenge: 'An education-focused landing page needs to explain who the initiative serves and what visitors can do next without making the first visit feel complicated.',
+    nextSteps: 'Once program details are confirmed, adding a clear learning-path overview and a simple, accessible enquiry or application route could make the page more actionable.',
     quality: {
       testing: 'Check by hand: keyboard navigation, reduced-motion settings, and section layout on mobile.',
       validation: 'No clear public forms are shown here. If forms are added later, field rules and error messages should be tested in the real build.',
@@ -426,6 +460,8 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
       { option: 'Social media only', tradeoff: 'Good for quick news, but hard to browse a full schedule and compare standings.' },
       { option: 'Single static page', tradeoff: 'Simple to publish, but gets cluttered as the season grows.' },
     ],
+    challenge: 'Fixtures, standings, and rankings become misleading if results are stale or table calculations are inconsistent across sections.',
+    nextSteps: 'A reliable match-data update workflow, season archive, and clear postponed or completed match states would make the league hub more dependable.',
     quality: {
       testing: 'Check by hand: table order and points, fixture dates, empty schedule states, and team links.',
       validation: 'The site looks like a public fan view. How data is updated and any editor checks are not visible publicly.',
@@ -450,6 +486,8 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
       { option: 'Social media first', tradeoff: 'Good for reach, but weaker control over structure and long-term browsing.' },
       { option: 'Generic blog theme', tradeoff: 'Quicker to set up, but may not highlight investigations and video sections clearly.' },
     ],
+    challenge: 'Readers need to distinguish reporting from opinion and find supporting context, while the site organizes many topics and formats in Bengali.',
+    nextSteps: 'Adding visible sourcing and author information, a searchable archive, and captions or transcripts for video reports would improve trust and accessibility.',
     quality: {
       testing: 'Check by hand: article and category links, missing images or media, and date or author text.',
       validation: 'Readers see published stories, but editing rules, content checks, and moderation are not visible on the public site.',
@@ -474,6 +512,8 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
       { option: 'A third-party delivery marketplace as the whole site', tradeoff: 'Convenient ordering infrastructure, but less space for dine-in, catering, and brand information.' },
       { option: 'A static image menu', tradeoff: 'Simple to publish, but less accessible and harder to update or browse by dish.' },
     ],
+    challenge: 'Restaurant information serves different needs—choosing a dish, planning a visit, arranging catering, or making a reservation—so visitors need a clear route to the right details.',
+    nextSteps: 'A searchable menu with dietary labels, current offer dates, and a reservation flow that confirms availability would make planning a visit easier.',
     quality: {
       testing: 'Check by hand: menu navigation, offer dates, phone links, and how dish details look on mobile.',
       validation: 'Menu and contact actions are shown, but reservation or catering form rules and submission errors are not clear from the public site.',

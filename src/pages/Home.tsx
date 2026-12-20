@@ -6,6 +6,7 @@ import { Experience } from '../components/sections/Experience';
 import { Certifications } from '../components/sections/Certifications';
 import { Contact } from '../components/sections/Contact';
 import { CVDownload } from '../components/sections/CVDownload';
+import { VideoResume } from '../components/sections/VideoResume';
 
 export const Home = () => {
   return (
@@ -17,6 +18,7 @@ export const Home = () => {
       <Experience />
       <Certifications preview />
       <CVDownload />
+      <VideoResume />
       <Contact />
     </main>
   );

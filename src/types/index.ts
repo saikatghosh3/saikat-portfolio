@@ -23,6 +23,8 @@ export interface ProjectCaseStudy {
     option: string;
     tradeoff: string;
   }[];
+  challenge: string;
+  nextSteps: string;
   quality: {
     testing: string;
     validation: string;
@@ -36,6 +38,9 @@ export interface Experience {
   position: string;
   period: string;
   description: string[];
+  location?: string;
+  type?: string;
+  impact?: string;
 }
 export interface Education {
   institution: string;

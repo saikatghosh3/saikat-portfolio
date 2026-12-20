@@ -1,8 +1,10 @@
 import image1 from '../../assets/Saikat.jpg';
-import { Code2, Sparkles, Rocket, Zap, ArrowRight, Mail } from 'lucide-react';
+import { Code2, Sparkles, Rocket, Zap, ArrowRight, Mail, Download } from 'lucide-react';
 import { useEffect, useState } from "react";
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Earth } from '../Earth';
+import { resumeDownloadUrl } from '../../utils/resume';
 
 export const About = () => {
   const highlights = [
@@ -66,6 +68,7 @@ useEffect(() => {
 }, [index, isDeleting, loopCount]);
 
   return (
+    <>
     <section id="about" className="relative min-h-screen flex items-center overflow-hidden pt-24 pb-16 sm:pb-20">
       {/* Background - Matching other sections */}
       <div className="absolute inset-0 section-bg" />
@@ -124,6 +127,13 @@ useEffect(() => {
                 <Mail className="w-4 h-4" />
                 Contact Me
               </Link>
+              <a
+                href={resumeDownloadUrl}
+                className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white/5 border border-white/15 text-gray-200 text-xs font-semibold sm:px-6 sm:py-3 sm:rounded-xl sm:text-sm hover:bg-indigo-500/10 hover:border-indigo-500/50 hover:text-white transition-all duration-300"
+              >
+                <Download className="w-4 h-4" />
+                Download Resume
+              </a>
             </div>
 
             {/* Highlights Grid */}
@@ -182,5 +192,82 @@ useEffect(() => {
         </div>
       </div>
     </section>
+    <section className="relative overflow-hidden py-14 sm:py-18">
+      <div className="absolute inset-0 section-bg" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-500/5 via-transparent to-transparent" />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-9 text-center sm:mb-12">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-indigo-500/20 bg-indigo-500/10 px-3 py-1">
+            <Sparkles className="h-3 w-3 text-indigo-400" aria-hidden="true" />
+            <span className="text-xs font-medium text-indigo-400">A LITTLE MORE ABOUT ME</span>
+          </div>
+          <div className="mx-auto mb-8 w-fit max-w-full">
+            <h2 className="mb-2 text-center text-2xl font-bold text-white sm:text-3xl md:text-4xl">
+              My journey, my work, and life beyond code
+            </h2>
+          <motion.div
+            initial={{ width: 0 }}
+            whileInView={{ width: '100%' }}
+            viewport={{ once: true, amount: 0.8 }}
+            transition={{ duration: 0.6, ease: 'easeInOut' }}
+            className="h-1 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500"
+          />
+          </div>
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-gray-400 sm:text-base">
+            A little about the work I care about, the way I approach it, and what I enjoy outside of development.
+          </p>
+        </div>
+
+        <div className="grid gap-4 md:gap-5 lg:grid-cols-[1.15fr_0.85fr]">
+          <article className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.045] p-5 shadow-xl shadow-black/10 backdrop-blur-sm sm:rounded-3xl sm:p-7 lg:p-9">
+            <div className="absolute inset-x-7 top-0 h-px bg-gradient-to-r from-transparent via-indigo-400/70 to-transparent sm:inset-x-10" />
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-indigo-300">
+              The journey
+            </p>
+            <h3 className="mt-3 max-w-xl text-xl font-semibold leading-snug text-white sm:text-2xl">
+              From frontend to full-stack development.
+            </h3>
+            <div className="mt-5 max-w-2xl space-y-4 text-sm leading-7 text-gray-300 sm:text-base">
+              <p>
+                My professional journey began in frontend development and gradually grew into
+                full-stack work. I&apos;ve gained hands-on experience with React.js, Next.js,
+                TypeScript, Node.js, Express.js, Laravel, and databases.
+              </p>
+              <p>
+                Working across projects and with different teams has helped me turn ideas into
+                scalable applications, solve problems thoughtfully, and write clean, maintainable
+                code focused on meaningful user experiences.
+              </p>
+            </div>
+          </article>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+            <article className="rounded-2xl border border-white/10 bg-white/[0.035] p-5 backdrop-blur-sm transition-colors duration-300 hover:border-indigo-400/30 sm:p-6">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-indigo-300">
+                01 / What I enjoy
+              </p>
+              <h3 className="mt-3 text-lg font-semibold text-white">Thoughtful, end-to-end building</h3>
+              <p className="mt-3 text-sm leading-7 text-gray-300">
+                I enjoy shaping responsive interfaces, connecting them to APIs, and refining the details
+                until an application feels clear and natural to use.
+              </p>
+            </article>
+
+            <article className="rounded-2xl border border-white/10 bg-white/[0.035] p-5 backdrop-blur-sm transition-colors duration-300 hover:border-purple-400/30 sm:p-6">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-purple-300">
+                02 / Beyond the screen
+              </p>
+              <h3 className="mt-3 text-lg font-semibold text-white">Keeping life active</h3>
+              <p className="mt-3 text-sm leading-7 text-gray-300">
+                Outside development, I enjoy sports. I took part in school sports events and
+                won medals—memories I still value.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    </>
   );
 };

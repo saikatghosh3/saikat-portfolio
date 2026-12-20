@@ -123,6 +123,23 @@ export const ProjectDetailsPage = () => {
           </div>
         </section>
 
+        <section className="mt-5 grid gap-5 md:grid-cols-2">
+          <article className="rounded-2xl border border-indigo-400/20 bg-indigo-400/[0.05] p-6 sm:p-7">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-indigo-300">
+              Project challenge
+            </p>
+            <h2 className="mt-3 text-lg font-semibold text-white">What needed careful thought</h2>
+            <p className="mt-3 text-sm leading-7 text-slate-300">{caseStudy.challenge}</p>
+          </article>
+          <article className="rounded-2xl border border-purple-400/20 bg-purple-400/[0.05] p-6 sm:p-7">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-purple-300">
+              Future direction
+            </p>
+            <h2 className="mt-3 text-lg font-semibold text-white">Where it could go next</h2>
+            <p className="mt-3 text-sm leading-7 text-slate-300">{caseStudy.nextSteps}</p>
+          </article>
+        </section>
+
         <section className="mt-5 rounded-2xl border border-indigo-400/20 bg-indigo-400/[0.05] p-6 sm:p-7">
           <div className="flex items-center gap-2">
             <FlaskConical className="h-5 w-5 text-indigo-300" aria-hidden="true" />

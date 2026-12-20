@@ -1,20 +1,12 @@
 
 
 import { FileDown, Eye, Download, FileText, Award, GraduationCap, Code2, X } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { useState } from 'react';
+import { resumeDownloadUrl } from '../../utils/resume';
 
 export const CVDownload = () => {
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
-
-  const handleDownload = () => {
-    const cvUrl = 'https://drive.google.com/file/d/1sHb79YX0QVy_xRDLalwm3rDQmrwNQeXO/view?usp=sharing';
-    const link = document.createElement('a');
-    link.href = cvUrl;
-    link.download = 'Saikat Ghosh-CV.pdf';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
 
   return (
     <section className="relative py-16 sm:py-20 overflow-hidden">
@@ -33,10 +25,18 @@ export const CVDownload = () => {
             <FileText className="w-3 h-3 text-indigo-400" />
             <span className="text-indigo-400 text-xs font-medium">RESUME</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-            Download My CV
-          </h2>
-          <div className="h-1 w-20 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full mx-auto" />
+          <div className="mx-auto mb-8 w-fit max-w-full">
+            <h2 className="mb-2 text-center text-2xl font-bold text-white sm:text-3xl md:text-4xl">
+              Download My CV
+            </h2>
+            <motion.div
+              initial={{ width: 0 }}
+              whileInView={{ width: '100%' }}
+              viewport={{ once: true, amount: 0.8 }}
+              transition={{ duration: 0.6, ease: 'easeInOut' }}
+              className="h-1 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500"
+            />
+          </div>
           <p className="mt-6 text-gray-400 max-w-2xl mx-auto">
             Get a detailed overview of my skills, experience, and professional qualifications
           </p>
@@ -53,14 +53,14 @@ export const CVDownload = () => {
 
             {/* CTA Buttons */}
             <div className="flex flex-wrap justify-center gap-2.5 sm:gap-4 mb-6 sm:mb-8">
-              <button
-                onClick={handleDownload}
+              <a
+                href={resumeDownloadUrl}
                 className="group/btn relative overflow-hidden inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 text-white text-xs font-medium sm:gap-2 sm:px-6 sm:py-3 sm:rounded-xl sm:text-sm hover:shadow-lg hover:shadow-indigo-500/25 transition-all duration-300 transform hover:-translate-y-0.5"
               >
                 <Download className="w-4 h-4 group-hover/btn:animate-bounce sm:w-5 sm:h-5" />
                 <span className="whitespace-nowrap">Download CV</span>
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700" />
-              </button>
+              </a>
               
               <button
                 onClick={() => setIsPreviewOpen(!isPreviewOpen)}
@@ -133,13 +133,13 @@ export const CVDownload = () => {
 
                 {/* CTA inside preview */}
                 <div className="mt-8 pt-6 text-center">
-                  <button
-                    onClick={handleDownload}
+                  <a
+                    href={resumeDownloadUrl}
                     className="inline-flex items-center gap-2 text-indigo-400 hover:text-indigo-300 text-sm font-medium transition-colors"
                   >
                     <FileDown className="w-4 h-4" />
                     Download full CV for complete details
-                  </button>
+                  </a>
                 </div>
               </div>
             )}

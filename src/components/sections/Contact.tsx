@@ -51,7 +51,8 @@
 
     
    
- import { Mail, Linkedin, Github, Send, MapPin } from 'lucide-react';
+ import { Mail, Linkedin, Github, Send, MapPin, Phone } from 'lucide-react';
+ import { motion } from 'framer-motion';
 import { useState } from 'react';
 import {
   getAccessKeyField,
@@ -148,10 +149,18 @@ export const Contact = () => {
             <Send className="w-3 h-3 text-indigo-400" />
             <span className="text-indigo-400 text-xs font-medium">GET IN TOUCH</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-            Let's Work Together
-          </h2>
-          <div className="h-1 w-20 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full mx-auto" />
+          <div className="mx-auto mb-8 w-fit max-w-full">
+            <h2 className="mb-2 text-center text-2xl font-bold text-white sm:text-3xl md:text-4xl">
+              Let&apos;s Work Together
+            </h2>
+            <motion.div
+              initial={{ width: 0 }}
+              whileInView={{ width: '100%' }}
+              viewport={{ once: true, amount: 0.8 }}
+              transition={{ duration: 0.6, ease: 'easeInOut' }}
+              className="h-1 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500"
+            />
+          </div>
           <p className="mt-6 text-gray-400 max-w-2xl mx-auto">
             Have a project in mind? I'd love to hear about it. Feel free to reach out!
           </p>
@@ -175,6 +184,19 @@ export const Contact = () => {
                     <div className="min-w-0 flex-1">
                       <p className="text-xs sm:text-sm text-gray-400">Email</p>
                       <p className="text-white group-hover/link:text-indigo-400 transition-colors text-sm break-all">saikat10ghosh@gmail.com</p>
+                    </div>
+                  </a>
+
+                  <a
+                    href="tel:+8801751455911"
+                    className="flex items-center gap-4 p-3 rounded-xl hover:bg-white/5 transition-all duration-300 group/link"
+                  >
+                    <div className="p-2 rounded-lg bg-indigo-500/10 group-hover/link:bg-indigo-500/20 transition-colors">
+                      <Phone className="w-5 h-5 text-indigo-400" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs sm:text-sm text-gray-400">Phone</p>
+                      <p className="text-white group-hover/link:text-indigo-400 transition-colors text-sm break-all">+8801751455911</p>
                     </div>
                   </a>
 

@@ -2,7 +2,19 @@ import { Experience } from '../types';
 
 export const experiences: Experience[] = [
 
-     {
+  {
+    company: "Code Solver Tech",
+    position: "Full Stack Developer (MERN Stack & Next.js)",
+    period: "July 2026 - Present",
+    description: [
+      "Working remotely on a part-time basis as a freelance developer, contributing to full-stack web application development.",
+      "Building responsive interfaces and backend functionality with React.js, Next.js, Node.js, and Express.js.",
+      "Designing and managing data with MongoDB, PostgreSQL, and Redis, and integrating RESTful APIs.",
+      "Contributing to application architecture, server-side development, caching strategies, and performance optimization.",
+      "Managing development tasks with Git, troubleshooting technical issues, and delivering features with clean, reusable code.",
+    ],
+  },
+  {
   company: "Roxnor, Dhaka, Bangladesh",
   position: "Software Developer (React.js)",
   period: "January 2026 - April 2026",

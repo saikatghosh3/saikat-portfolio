@@ -40,7 +40,7 @@
 
 
 import { useState, useEffect, useRef } from 'react';
-import { useInView } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import { experiences } from '../../data/experience';
 import { Briefcase, Calendar, MapPin, Award, TrendingUp } from 'lucide-react';
 
@@ -84,10 +84,18 @@ export const Experience = () => {
             <Briefcase className="w-3 h-3 text-indigo-400" />
             <span className="text-indigo-400 text-xs font-medium">WORK HISTORY</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-            Professional Experience
-          </h2>
-          <div className="h-1 w-20 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full mx-auto" />
+          <div className="mx-auto mb-8 w-fit max-w-full">
+            <h2 className="mb-2 text-center text-2xl font-bold text-white sm:text-3xl md:text-4xl">
+              Professional Experience
+            </h2>
+            <motion.div
+              initial={{ width: 0 }}
+              whileInView={{ width: '100%' }}
+              viewport={{ once: true, amount: 0.8 }}
+              transition={{ duration: 0.6, ease: 'easeInOut' }}
+              className="h-1 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500"
+            />
+          </div>
           <p className="mt-6 text-gray-400 max-w-2xl mx-auto">
             Years of delivering impactful solutions and driving innovation
           </p>
