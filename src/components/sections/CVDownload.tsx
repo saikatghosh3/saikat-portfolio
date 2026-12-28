@@ -9,7 +9,7 @@ export const CVDownload = () => {
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
 
   return (
-    <section className="relative py-16 sm:py-20 overflow-hidden">
+    <section id="resume" className="relative scroll-mt-20 py-16 sm:py-20 overflow-hidden">
       {/* Background - Matching other sections */}
       <div className="absolute inset-0 section-bg" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-purple-500/5 via-transparent to-transparent" />

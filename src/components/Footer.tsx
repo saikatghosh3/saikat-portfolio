@@ -40,19 +40,19 @@ const connectLinks = [
 
 export const Footer = () => {
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 section-bg">
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-500/60 to-transparent" />
+    <footer className="relative overflow-hidden border-t border-cyan-300/20 bg-[#0d1b26]">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/70 to-transparent" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 gap-x-5 gap-y-10 py-12 sm:py-14 md:grid-cols-4 lg:py-16">
           <div className="col-span-2 md:col-span-2 md:pr-10">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-indigo-400/20 bg-indigo-500/10">
-                <Code2 className="h-5 w-5 text-indigo-400" />
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-300/20 bg-cyan-400/10">
+                <Code2 className="h-5 w-5 text-cyan-300" />
               </div>
               <div>
                 <p className="text-base font-semibold tracking-tight text-white">Saikat Ghosh</p>
-                <p className="text-xs font-medium text-indigo-400">Fullstack Developer</p>
+                <p className="text-xs font-medium text-cyan-300">Fullstack Developer</p>
               </div>
             </div>
 
@@ -63,7 +63,7 @@ export const Footer = () => {
           </div>
 
           <div>
-            <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-gray-500">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-300">
               Quick Links
             </h2>
             <ul className="mt-5 space-y-3">
@@ -71,9 +71,9 @@ export const Footer = () => {
                 <li key={label}>
                   <Link
                     to={to}
-                    className="group inline-flex items-center gap-2 text-sm text-gray-400 transition-colors duration-300 hover:text-white"
+                    className="group inline-flex items-center gap-2 text-sm text-slate-300 transition-colors duration-300 hover:text-cyan-200"
                   >
-                    <span className="h-px w-0 bg-indigo-400 transition-all duration-300 group-hover:w-3" />
+                    <span className="h-px w-0 bg-cyan-300 transition-all duration-300 group-hover:w-3" />
                     {label}
                   </Link>
                 </li>
@@ -82,7 +82,7 @@ export const Footer = () => {
           </div>
 
           <div>
-            <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-gray-500">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-300">
               Connect
             </h2>
             <ul className="mt-5 space-y-4">
@@ -94,14 +94,14 @@ export const Footer = () => {
                     rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
                     className="group flex items-start gap-2.5"
                   >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-gray-400 transition-colors duration-300 group-hover:border-indigo-400/40 group-hover:text-indigo-300">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-300 transition-colors duration-300 group-hover:border-cyan-300/40 group-hover:text-cyan-200">
                       <Icon className="h-4 w-4" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-sm font-medium text-gray-300 transition-colors duration-300 group-hover:text-white">
+                      <span className="block text-sm font-medium text-slate-200 transition-colors duration-300 group-hover:text-white">
                         {label}
                       </span>
-                      <span className="block truncate text-xs text-gray-500">{detail}</span>
+                      <span className="block truncate text-xs text-slate-400">{detail}</span>
                     </span>
                   </a>
                 </li>
@@ -111,7 +111,7 @@ export const Footer = () => {
         </div>
 
         <div className="border-t border-white/10 py-6">
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-slate-400">
             © {new Date().getFullYear()} Saikat Ghosh. All rights reserved.
           </p>
         </div>

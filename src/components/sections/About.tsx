@@ -171,7 +171,7 @@ useEffect(() => {
                 <div className="relative rounded-full overflow-hidden bg-slate-900 aspect-square">
                   <img
                     src={image1}
-                    alt="Fullstack Developer"
+                    alt="Saikat Ghosh, Full-Stack Developer"
                     className="w-full h-full object-cover"
                   />
                   {/* Overlay Gradient */}
@@ -223,21 +223,24 @@ useEffect(() => {
           <article className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.045] p-5 shadow-xl shadow-black/10 backdrop-blur-sm sm:rounded-3xl sm:p-7 lg:p-9">
             <div className="absolute inset-x-7 top-0 h-px bg-gradient-to-r from-transparent via-indigo-400/70 to-transparent sm:inset-x-10" />
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-indigo-300">
-              The journey
+              My programming journey
             </p>
             <h3 className="mt-3 max-w-xl text-xl font-semibold leading-snug text-white sm:text-2xl">
               From frontend to full-stack development.
             </h3>
             <div className="mt-5 max-w-2xl space-y-4 text-sm leading-7 text-gray-300 sm:text-base">
               <p>
-                My professional journey began in frontend development and gradually grew into
-                full-stack work. I&apos;ve gained hands-on experience with React.js, Next.js,
-                TypeScript, Node.js, Express.js, Laravel, and databases.
+                  I started my professional development journey in web development, then moved into
+                  frontend roles and gradually grew into full-stack development. Today, I build
+                  applications using React.js, Next.js, TypeScript, Node.js, Express.js, Laravel, and
+                  databases.
               </p>
               <p>
-                Working across projects and with different teams has helped me turn ideas into
-                scalable applications, solve problems thoughtfully, and write clean, maintainable
-                code focused on meaningful user experiences.
+                  I enjoy taking a feature from its initial idea through implementation, connecting
+                  interfaces with real data, and refining the details that make applications easier
+                  to use. I also enjoy writing about web development and English learning. Outside of
+                  work, I&apos;m passionate about sports and participated in school sports events,
+                  where I won several medals.
               </p>
             </div>
           </article>

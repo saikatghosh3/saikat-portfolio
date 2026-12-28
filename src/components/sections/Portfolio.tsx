@@ -256,7 +256,7 @@ export const Portfolio = () => {
                       to={`/portfolio/${project.slug}`}
                       className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-indigo-300 transition hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300"
                     >
-                      Read case study
+                      View Details
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </RouterLink>
 

@@ -1,6 +1,5 @@
 import { Code2, Palette, Wrench, TestTube2, Sparkles, Server } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { useEffect, useRef, useState } from 'react';
 import { Circle } from '../ui/animated-beam';
 import {
   SiReact,
@@ -78,27 +77,6 @@ const ringPositions = Array.from({ length: RING_SLOTS }, (_, i) => {
   };
 });
 
-const timeline: Brand[] = [
-  brandLogos.find((b) => b.name === 'React')!,
-  brandLogos.find((b) => b.name === 'TypeScript')!,
-  brandLogos.find((b) => b.name === 'JavaScript')!,
-  brandLogos.find((b) => b.name === 'Next.js')!,
-  brandLogos.find((b) => b.name === 'Node.js')!,
-  brandLogos.find((b) => b.name === 'Express.js')!,
-  brandLogos.find((b) => b.name === 'PHP')!,
-  brandLogos.find((b) => b.name === 'Laravel')!,
-  brandLogos.find((b) => b.name === 'MongoDB')!,
-  brandLogos.find((b) => b.name === 'MySQL')!,
-  brandLogos.find((b) => b.name === 'PostgreSQL')!,
-  brandLogos.find((b) => b.name === 'Redis')!,
-  brandLogos.find((b) => b.name === 'Tailwind CSS')!,
-  brandLogos.find((b) => b.name === 'Framer')!,
-  brandLogos.find((b) => b.name === 'Vite')!,
-  brandLogos.find((b) => b.name === 'MUI')!,
-  brandLogos.find((b) => b.name === 'Sass')!,
-  brandLogos.find((b) => b.name === 'Git')!,
-];
-
 const skills = [
   {
     category: 'Frontend',
@@ -107,16 +85,16 @@ const skills = [
     description: 'Building modern, reactive user interfaces',
   },
   {
-    category: 'Backend',
-    icon: Server,
-    items: ['PHP', 'Laravel', 'Node.js', 'Express.js', 'MongoDB', 'MySQL', 'PostgreSQL', 'Redis'],
-    description: 'Scalable APIs, databases and server logic',
-  },
-  {
     category: 'Styling',
     icon: Palette,
     items: ['Tailwind CSS', 'MUI', 'Sass', 'Ant Design'],
     description: 'Creating beautiful, responsive designs',
+  },
+  {
+    category: 'Backend',
+    icon: Server,
+    items: ['PHP', 'Laravel', 'Node.js', 'Express.js', 'MongoDB', 'MySQL', 'PostgreSQL', 'Redis'],
+    description: 'Scalable APIs, databases and server logic',
   },
   {
     category: 'Tools',
@@ -144,21 +122,7 @@ const logoFor = (name: string) =>
   brandLogos.find((b) => b.name.toLowerCase() === name.toLowerCase());
 
 export const Skills = () => {
-  const marqueeRef = useRef<HTMLDivElement>(null);
-  const [tickerDuration, setTickerDuration] = useState(12);
   const reducedMotion = useReducedMotion() ?? false;
-
-  useEffect(() => {
-    const updateTicker = () => {
-      if (marqueeRef.current) {
-        const singleWidth = marqueeRef.current.scrollWidth / 2;
-        setTickerDuration(Math.max(6, singleWidth / 110));
-      }
-    };
-    updateTicker();
-    window.addEventListener("resize", updateTicker);
-    return () => window.removeEventListener("resize", updateTicker);
-  }, []);
 
   return (
     <section id="skills" className="relative py-16 sm:py-20 overflow-hidden">
@@ -305,49 +269,8 @@ export const Skills = () => {
           </div>
         </div>
 
-        {/* Scrolling Logo Marquee */}
-        <div className="relative mt-12 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] py-5 backdrop-blur-sm">
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-slate-900 via-slate-900/80 to-transparent z-10" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-slate-900 via-slate-900/80 to-transparent z-10" />
-          <motion.div
-            ref={marqueeRef}
-            className="flex w-max items-center gap-10 sm:gap-12"
-            animate={reducedMotion ? undefined : { x: ['0%', '-50%'] }}
-            transition={
-              reducedMotion
-                ? undefined
-                : { duration: tickerDuration, repeat: Infinity, ease: 'linear' }
-            }
-          >
-            {(reducedMotion ? [timeline] : [timeline, timeline]).map((track, trackIndex) => (
-              <div
-                key={trackIndex}
-                aria-hidden={trackIndex === 1}
-                className="flex shrink-0 gap-10 pr-10 sm:gap-12 sm:pr-12"
-              >
-                {track.map((brand) => (
-                  <div
-                    key={`${trackIndex}-${brand.name}`}
-                    className="group/ticker flex shrink-0 flex-col items-center gap-2.5"
-                  >
-                    <div
-                      className="rounded-xl border border-white/10 bg-white/5 p-3 transition-all duration-300 group-hover/ticker:scale-110 group-hover/ticker:border-white/30"
-                      style={{ boxShadow: `0 0 12px -4px ${brand.color}66` }}
-                    >
-                      <brand.Icon className="h-8 w-8" style={{ color: brand.color }} />
-                    </div>
-                    <span className="text-xs font-medium text-gray-400 transition-colors duration-300 group-hover/ticker:text-white">
-                      {brand.name}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            ))}
-          </motion.div>
-        </div>
-
         {/* Skills Grid */}
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:gap-8">
+        <div className="mt-10 grid gap-4 sm:mt-12 sm:gap-5 md:grid-cols-2 lg:gap-6">
           {skills.map((skillGroup, index) => {
             const Icon = skillGroup.icon;
             const gradient = categoryColors[skillGroup.category] || 'from-cyan-500 to-blue-500';
@@ -359,7 +282,9 @@ export const Skills = () => {
                 whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-80px' }}
                 transition={{ duration: reducedMotion ? 0 : 0.55, delay: reducedMotion ? 0 : index * 0.08, ease: 'easeOut' }}
-                className="group relative backdrop-blur-sm bg-white/5 rounded-2xl border border-white/10 hover:border-white/25 transition-all duration-500 hover:transform hover:-translate-y-2"
+                className={`group relative flex flex-col rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-white/25 ${
+                  skillGroup.category === 'Backend' ? 'md:col-span-2' : ''
+                }`}
               >
                 {/* Card Gradient Border Effect */}
                 <div
@@ -367,29 +292,29 @@ export const Skills = () => {
                 />
 
                 {/* Card Content */}
-                <div className="relative p-6 sm:p-8">
+                <div className="relative flex flex-col p-4 sm:p-5 lg:p-6">
                   {/* Header with Icon */}
-                  <div className="flex items-start justify-between mb-6">
+                  <div className="mb-4 flex items-start justify-between gap-2">
                     <div className="flex items-center gap-3">
-                      <div className={`p-2.5 rounded-xl bg-gradient-to-br ${gradient} bg-opacity-10 shadow-sm group-hover:scale-110 transition-transform duration-300`}>
-                        <Icon className="w-5 h-5 text-white" />
+                      <div className={`rounded-lg bg-gradient-to-br ${gradient} bg-opacity-10 p-2 shadow-sm transition-transform duration-300 group-hover:scale-105`}>
+                        <Icon className="h-4 w-4 text-white" />
                       </div>
                       <div>
-                        <h3 className="text-xl font-bold text-white">{skillGroup.category}</h3>
-                        <p className="text-gray-400 text-sm mt-1">{skillGroup.description}</p>
+                        <h3 className="text-lg font-bold text-white">{skillGroup.category}</h3>
+                        <p className="mt-0.5 text-xs text-gray-400 sm:text-sm">{skillGroup.description}</p>
                       </div>
                     </div>
 
                     {/* Skill Count Badge */}
-                    <div className="px-2 py-1 rounded-lg bg-white/10 border border-white/10">
-                      <span className="text-xs font-medium text-gray-300">
+                    <div className="whitespace-nowrap rounded-lg border border-white/10 bg-white/10 px-2 py-1">
+                      <span className="text-[10px] font-medium text-gray-300 sm:text-xs">
                         {skillGroup.items.length} skills
                       </span>
                     </div>
                   </div>
 
                   {/* Skills Tags with Brand Logos */}
-                  <div className="flex flex-wrap gap-2.5">
+                  <div className="flex flex-wrap gap-2">
                     {skillGroup.items.map((skill, skillIndex) => (
                       <motion.span
                         key={skill}
@@ -397,7 +322,7 @@ export const Skills = () => {
                         whileInView={reducedMotion ? undefined : { opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
                         transition={{ duration: reducedMotion ? 0 : 0.3, delay: reducedMotion ? 0 : skillIndex * 0.045 }}
-                        className="group/tag relative flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-gray-300 text-sm font-medium hover:border-white/30 hover:text-white transition-all duration-300 hover:scale-105 cursor-default"
+                        className="group/tag relative flex cursor-default items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-gray-300 transition-colors duration-200 hover:border-white/30 hover:text-white sm:text-sm"
                       >
                         {(() => {
                           const brand = logoFor(skill);

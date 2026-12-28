@@ -22,6 +22,7 @@ export const designProjects: Project[] = [
     technologies: ["React", "Tailwind css", "TypeScript", "vite"],
     imageUrl: image22,
     liveUrl: "https://smart-bulksms-project.netlify.app/",
+    githubUrl: "https://github.com/saikatghosh3/smart-hisab",
   },
   {
     slug: "sikkha-daan",
@@ -30,6 +31,7 @@ export const designProjects: Project[] = [
     technologies: ["React", "Gsap", "Tailwind css", "TypeScript", "vite"],
     imageUrl: image21,
     liveUrl: "https://sikkha-daan-app.vercel.app/",
+    githubUrl: "https://github.com/saikatghosh3/sikkha-daan-app",
   },
   {
     slug: "apex-football",
@@ -38,6 +40,7 @@ export const designProjects: Project[] = [
     technologies: ["Next.js", "Tailwind css", "TypeScript"],
     imageUrl: image20,
     liveUrl: "https://tournament-website-phi.vercel.app/",
+    githubUrl: "https://github.com/saikatghosh3/tournament-website",
   },
   {
     slug: "corruption-newsbd24",
@@ -46,6 +49,7 @@ export const designProjects: Project[] = [
     technologies: ["Next.js", "Tailwind css", "TypeScript"],
     imageUrl: image24,
     liveUrl: "https://corruption-newsbd24.netlify.app/",
+    githubUrl: "https://github.com/saikatghosh3/corruptionNews-website",
   },
   {
     slug: "zilian",

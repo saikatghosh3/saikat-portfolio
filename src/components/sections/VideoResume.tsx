@@ -1,23 +1,24 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Play } from 'lucide-react';
+import { ArrowUpRight, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import videoResumeCover from '../../assets/video-resume-cover.jpg';
+import videoResumePoster from '../../assets/video-image.jpeg';
 
 const videoResumeUrl = 'https://drive.google.com/file/d/1Mb2qwRSTAUiTo_ZqGPK5yLhfVC3ta72I/preview';
+const videoResumeFileUrl = 'https://drive.google.com/file/d/1Mb2qwRSTAUiTo_ZqGPK5yLhfVC3ta72I/view';
 
 export const VideoResume = () => {
   const [isVideoReady, setIsVideoReady] = useState(false);
 
   return (
-    <section className="relative overflow-hidden py-12 sm:py-16">
+    <section id="video-resume" className="relative scroll-mt-20 overflow-hidden py-12 sm:py-16">
       <div className="absolute inset-0 section-bg" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-500/10 via-transparent to-transparent" />
 
       <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <header className="mb-8 text-center sm:mb-10">
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-indigo-300">
-            My professional story
+            My professional story · Full-Stack Developer
           </p>
           <div className="mx-auto mb-5 w-fit max-w-full">
             <h2 className="mb-2 text-center text-2xl font-bold tracking-tight text-white sm:text-3xl md:text-4xl">
@@ -32,7 +33,7 @@ export const VideoResume = () => {
             />
           </div>
           <p className="mx-auto max-w-2xl text-sm leading-6 text-gray-300 sm:text-base">
-            A concise introduction to my growth from frontend development into full-stack web development.
+            A 1:29 introduction to my development journey, what I have learned, and what I want to learn next.
           </p>
         </header>
 
@@ -49,14 +50,14 @@ export const VideoResume = () => {
             ) : (
               <button
                 type="button"
-                aria-label="Play Saikat Ghosh's video resume"
+                aria-label="Play Saikat Ghosh's 1 minute 29 second video resume"
                 onClick={() => setIsVideoReady(true)}
                 className="group absolute inset-0 h-full w-full text-left"
               >
                 <img
-                  src={videoResumeCover}
+                  src={videoResumePoster}
                   alt=""
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="absolute inset-0 h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/10 to-slate-950/10" />
                 <div className="absolute inset-0 flex items-center justify-center">
@@ -70,7 +71,7 @@ export const VideoResume = () => {
                     <p className="mt-1 text-lg font-semibold text-white sm:text-xl">Full-Stack Developer</p>
                   </div>
                   <span className="rounded-full border border-white/20 bg-black/35 px-2.5 py-1 text-[10px] font-medium tracking-wide text-white backdrop-blur sm:text-xs">
-                    WATCH VIDEO RESUME
+                    1:29 · WATCH VIDEO RESUME
                   </span>
                 </div>
               </button>
@@ -79,18 +80,31 @@ export const VideoResume = () => {
 
           <div className="flex flex-col justify-center p-5 sm:p-7 lg:p-8">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-300">
-              Full-stack web development
+              Designation · Full-Stack Developer
             </p>
             <h3 className="mt-2 text-xl font-semibold leading-tight text-white sm:text-2xl">
-              From frontend to full-stack.
+              My professional journey in brief.
             </h3>
-            <div className="mt-4 text-sm leading-6 text-gray-300">
-              <p>
-                Starting in frontend development and growing into full-stack work, I’ve built
-                with React.js, Next.js, TypeScript, Node.js, Express.js, Laravel, and databases.
-                Across projects and teams, I turn ideas into scalable applications with clean
-                code and a thoughtful user experience.
-              </p>
+            <p className="mt-4 text-sm leading-6 text-gray-300">
+              I started in web development, moved into frontend roles, and gradually grew into
+              full-stack development with React, Next.js, TypeScript, Node.js, Express.js, Laravel,
+              and databases.
+            </p>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+                <h4 className="text-sm font-semibold text-white">What I have learned so far</h4>
+                <p className="mt-2 text-sm leading-6 text-gray-400">
+                  Building responsive interfaces, integrating APIs, and shaping maintainable
+                  applications around real user needs.
+                </p>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+                <h4 className="text-sm font-semibold text-white">What I plan to learn next</h4>
+                <p className="mt-2 text-sm leading-6 text-gray-400">
+                  Deeper system design, automated testing, accessibility, and performance
+                  engineering.
+                </p>
+              </div>
             </div>
             <div className="mt-5">
               <Link
@@ -100,6 +114,15 @@ export const VideoResume = () => {
                 Let&apos;s talk
               </Link>
             </div>
+            <a
+              href={videoResumeFileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex min-h-10 items-center gap-2 self-start text-sm font-medium text-indigo-200 transition hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300"
+            >
+              Player not loading? Open video in Google Drive
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
           </div>
         </div>
       </div>

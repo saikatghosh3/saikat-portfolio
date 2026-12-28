@@ -28,6 +28,7 @@ export const projects: Project[] = [
     technologies: ["Next.js", "Tailwind CSS", "E-commerce"],
     imageUrl: ghorkothaImage,
     liveUrl: "https://khati-modhu-ghee.vercel.app/",
+    githubUrl: "https://github.com/saikatghosh3/khati-modhu-ghee",
     featured: true
   },
   {
@@ -37,6 +38,7 @@ export const projects: Project[] = [
     technologies: ["Next.js", "Tailwind CSS", "E-commerce"],
     imageUrl: roshPolliImage,
     liveUrl: "https://rosh-polli.vercel.app/",
+    githubUrl: "https://github.com/saikatghosh3/rosh-polli",
     featured: true
   },
   {
@@ -64,6 +66,7 @@ export const projects: Project[] = [
     technologies: ["Next.js", "Tailwind CSS", "MongoDB"],
     imageUrl: eliteStoreImage,
     liveUrl: "https://e-commerce-rosy-seven-24.vercel.app/",
+    githubUrl: "https://github.com/saikatghosh3/e-commerce",
     featured: true
   },
   {
@@ -73,6 +76,7 @@ export const projects: Project[] = [
     technologies: ["Next.js", "Tailwind CSS", "Booking"],
     imageUrl: jatraImage,
     liveUrl: "https://car-booking-puce.vercel.app/",
+    githubUrl: "https://github.com/saikatghosh3/rent-car",
     featured: true
   },
   // {
@@ -90,6 +94,7 @@ export const projects: Project[] = [
     technologies: ["React", "TypeScript", "Tailwind CSS", "Redux"],
     imageUrl: image5, 
     liveUrl: "https://react-healthcare.vercel.app/",
+    githubUrl: "https://github.com/saikatghosh3/react-healthcare",
     featured: true
   },
   {
@@ -99,6 +104,7 @@ export const projects: Project[] = [
     technologies: ["React", "TypeScript", "Animations", "Tailwind CSS"],
     imageUrl: image2,
     liveUrl: "https://business-portfolio-website-responsive.vercel.app/",
+    githubUrl: "https://github.com/saikatghosh3/business-portfolio-website",
   },
   {
     slug: "movie-app",
@@ -107,6 +113,7 @@ export const projects: Project[] = [
     technologies: ["React",  "Tailwind css", "TypeScript", "vite"],
     imageUrl: image6,
     liveUrl: "https://react-movie-app-seven-pi.vercel.app/",
+    githubUrl: "https://github.com/saikatghosh3/react-movie-app",
   },
   // {
   //   title: "Landing Page Template",
@@ -123,6 +130,7 @@ export const projects: Project[] = [
     technologies: ["Next.js", "Tailwind css","MongoDb"],
     imageUrl: image14,
     liveUrl: "https://desi-mango.vercel.app/",
+    githubUrl: "https://github.com/saikatghosh3/desi-mango",
     featured: true
   },
   // {
@@ -149,6 +157,7 @@ export const projects: Project[] = [
     technologies: ["React", "Tailwind css"],
     imageUrl: image9,
     liveUrl: "https://expense-tracker-git-main-saikat-ghoshs-projects.vercel.app/",
+    githubUrl: "https://github.com/saikatghosh3/expense-tracker",
   },
   // {
   //   title: "Arcabit",
@@ -181,6 +190,7 @@ export const projects: Project[] = [
     technologies: ["React", "Tailwind CSS", "JavaScript"],
     imageUrl: image13,
     liveUrl: "https://dtrixithubnew.netlify.app/",
+    githubUrl: "https://github.com/saikatghosh3/react-landing-page",
   }
   // {
   //   title: "Travel and turism website", 
