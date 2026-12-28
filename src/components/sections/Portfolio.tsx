@@ -141,7 +141,7 @@ export const Portfolio = () => {
               <div className={`absolute inset-0 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-500 opacity-0 group-hover:opacity-20 transition-opacity duration-500 blur-md -z-10 ${hoveredProject === index ? 'opacity-20' : ''}`} />
               
               {/* Main Card */}
-              <div className="relative h-full backdrop-blur-sm bg-white/5 rounded-2xl border border-white/10 overflow-hidden hover:border-white/20 transition-all duration-500">
+              <div className="relative flex h-full flex-col backdrop-blur-sm bg-white/5 rounded-2xl border border-white/10 overflow-hidden hover:border-white/20 transition-all duration-500">
                 {/* Image Container */}
                 <div className="relative overflow-hidden h-40 lg:h-44">
                   <img
@@ -186,9 +186,9 @@ export const Portfolio = () => {
                 </div>
 
                 {/* Content */}
-                <div className="p-5">
+                <div className="flex flex-1 flex-col p-5">
                   {/* Title and Stats */}
-                  <div className="flex items-start justify-between mb-2">
+                  <div className="flex min-h-14 items-start justify-between gap-2 mb-2">
                     <h3 className="text-lg font-bold text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-indigo-400 group-hover:to-purple-400 transition-all duration-300">
                       {project.title}
                     </h3>
@@ -214,7 +214,7 @@ export const Portfolio = () => {
                   </p>
                   
                   {/* Technologies */}
-                  <div className="flex flex-wrap gap-1.5 mb-4">
+                  <div className="flex flex-wrap content-start gap-1.5 mb-4">
                     {project.technologies.map((tech) => (
                       <span
                         key={tech}
@@ -227,45 +227,47 @@ export const Portfolio = () => {
                   </div>
                   
                   {/* Action Buttons */}
-                  <div className="flex flex-wrap gap-2 pt-2 sm:gap-3 border-t border-white/10">
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group/btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 text-white text-xs font-medium sm:gap-2 sm:px-3.5 sm:text-sm hover:shadow-lg hover:shadow-indigo-500/25 transition-all duration-300 transform hover:-translate-y-0.5"
-                      >
-                        <Link className="w-4 h-4" />
-                        Live Demo
-                      </a>
-                    )}
-                    {project.githubUrl && (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group/btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-gray-300 text-xs font-medium sm:gap-2 sm:px-3.5 sm:text-sm hover:bg-indigo-500/20 hover:border-indigo-500/50 hover:text-white transition-all duration-300"
-                      >
-                        <Github className="w-4 h-4" />
-                        Source Code
-                      </a>
+                  <div className="mt-auto border-t border-white/10 pt-4">
+                    <div className="flex flex-wrap gap-2 sm:gap-3">
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group/btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 text-white text-xs font-medium sm:gap-2 sm:px-3.5 sm:text-sm hover:shadow-lg hover:shadow-indigo-500/25 transition-all duration-300 transform hover:-translate-y-0.5"
+                        >
+                          <Link className="w-4 h-4" />
+                          Live Demo
+                        </a>
+                      )}
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group/btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-gray-300 text-xs font-medium sm:gap-2 sm:px-3.5 sm:text-sm hover:bg-indigo-500/20 hover:border-indigo-500/50 hover:text-white transition-all duration-300"
+                        >
+                          <Github className="w-4 h-4" />
+                          Source Code
+                        </a>
+                      )}
+                    </div>
+                    <RouterLink
+                      to={`/portfolio/${project.slug}`}
+                      className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-indigo-300 transition hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300"
+                    >
+                      Read case study
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </RouterLink>
+
+                    {/* Project Meta */}
+                    {project.date && (
+                      <div className="mt-4 flex items-center gap-2 text-xs text-gray-500">
+                        <Calendar className="w-3 h-3" />
+                        <span>Completed: {project.date}</span>
+                      </div>
                     )}
                   </div>
-                  <RouterLink
-                    to={`/portfolio/${project.slug}`}
-                    className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-indigo-300 transition hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300"
-                  >
-                    Read case study
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </RouterLink>
-
-                  {/* Project Meta */}
-                  {project.date && (
-                    <div className="mt-4 flex items-center gap-2 text-xs text-gray-500">
-                      <Calendar className="w-3 h-3" />
-                      <span>Completed: {project.date}</span>
-                    </div>
-                  )}
                 </div>
               </div>
             </div>
