@@ -13,7 +13,6 @@ dist-ssr
 *.local
 
 # Environment variables (API keys, secrets, tokens)
-.env
 
 # Editor directories and files
 !.vscode/extensions.json
@@ -26,10 +25,10 @@ dist-ssr
 *.sw?
 
 # Environment variables & secrets (added by GitHub Guardian)
-.env.*
 *.env
 !.env.example
 !.env.sample
 .envrc
 .venv/
 venv/
+config.bat
